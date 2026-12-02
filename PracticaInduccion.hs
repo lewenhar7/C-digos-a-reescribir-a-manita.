@@ -70,9 +70,9 @@ import System.IO (hSetEncoding, stdout, utf8)
 --
 --  Las pruebas automáticas revisan un número finito de casos: no sustituyen a la demostración (eso lo hace la inducción), pero sí detectarían un error en el código o en alguna cuenta de las demostraciones.
 
--- --------------------------------------------------------
+-- ========================================================
 --  Presentación en pantalla y utilidades para las pruebas.
--- --------------------------------------------------------
+-- ========================================================
 
 titulo :: String -> IO ()
 titulo s = do
