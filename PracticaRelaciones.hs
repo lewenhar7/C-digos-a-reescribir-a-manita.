@@ -162,9 +162,9 @@ listasHasta alfabeto k = [xs | n <- [0 .. k], xs <- listasDeLongitud n]
 todosDistintos :: Eq b => [b] -> Bool
 todosDistintos xs = and [x /= y | (i, x) <- zip [0 :: Int ..] xs, (j, y) <- zip [0 ..] xs, i < j]
 
--- ---------------------------------------------------------------------
+-- =====================================================================
 --  Oráculo: la matriz booleana de una relación (independiente de todo).
--- ---------------------------------------------------------------------
+-- =====================================================================
 
 type Matriz = [[Bool]]
 
@@ -689,9 +689,9 @@ ejercicio03 = do
 --  Las definiciones de abajo la construyen directamente, y cada demostración prueba tres cosas: (a) contiene a R, (b) tiene la propiedad y (c) está contenida en cualquier S que tenga la propiedad y contenga a R.
 --  Todas devuelven relaciones sin pares repetidos: la composición termina con sinDuplicados y las cerraduras se arman con union (ejercicio 01).
 
--- -----------------------------
+-- =============================
 --  i. composicion: R ∘ S.
--- -----------------------------
+-- =============================
 --
 --  Especificación: R ∘ S = {(x, z) | ∃y, (x, y) ∈ R ∧ (y, z) ∈ S}, sin pares repetidos.
 --
@@ -730,9 +730,9 @@ ejercicio03 = do
 composicion :: Eq a => Relacion a -> Relacion a -> Relacion a
 composicion r s = sinDuplicados [(x, z) | (x, y) <- r, (y', z) <- s, y == y']
 
--- ------------------------------------------
+-- ==========================================
 --  ii. cerraduraReflexiva: R ∪ Δ_A.
--- ------------------------------------------
+-- ==========================================
 --
 --  Especificación: la menor relación reflexiva sobre A que contiene a R.
 --  Definición:  cerraduraReflexiva a r = union r (identidad a)       (cr)    agrega, al final, los (x, x) con x ∈ A que faltan.
@@ -745,9 +745,9 @@ composicion r s = sinDuplicados [(x, z) | (x, y) <- r, (y', z) <- s, y == y']
 cerraduraReflexiva :: Eq a => [a] -> Relacion a -> Relacion a
 cerraduraReflexiva a r = union r (identidad a)
 
--- ------------------------------------------
+-- ==========================================
 --  iii. cerraduraSimetrica: R ∪ R⁻¹.
--- ------------------------------------------
+-- ==========================================
 --
 --  Especificación: la menor relación simétrica que contiene a R.
 --  Definición:  cerraduraSimetrica r = union r (inversa r)            (cs)    agrega (y, x) por cada (x, y) ∈ R (si no estaba).
@@ -760,9 +760,9 @@ cerraduraReflexiva a r = union r (identidad a)
 cerraduraSimetrica :: Eq a => Relacion a -> Relacion a
 cerraduraSimetrica r = union r (inversa r)
 
--- ---------------------------------------------------------
+-- ===========================================================
 --  iv. cerraduraTransitiva: R⁺, iterando hasta un punto fijo.
--- ---------------------------------------------------------
+-- ===========================================================
 --
 --  Especificación: R⁺, la menor relación transitiva que contiene a R.
 --
@@ -813,9 +813,9 @@ iteracionesTransitiva r = itera (sinDuplicados r)
       where
         t' = pasoTransitivo t
 
--- -------------------------------------------------------------
+-- ==============================================================
 --  Extra: cerraduraEquivalencia (la menor equivalencia sobre A).
--- -------------------------------------------------------------
+-- ==============================================================
 --
 --  cerraduraEquivalencia a r = cerraduraTransitiva (cerraduraSimetrica (cerraduraReflexiva a r))     (ce)
 --
