@@ -1,6 +1,6 @@
 {-
 	Nombre del módulo: PracticaRelaciones
-	Información de la versión: 6.0 (PracticaRelaciones)
+	Información de la versión: 2.0 (PracticaRelaciones)
 	Autor: Oscar Leonardo Olvera Ruiz.
 	Profesor: Ulises Rodríguez Domínguez.
 	Ayudante: Amir Gilberto Hidalgo Carrillo.
